@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Medhasweta Sen — Ph.D. candidate, School of Data Science, University of Virginia. Research on deep learning for sequential data and multimodal modeling.">
+<meta name="theme-color" content="#111b16">
+<title>Medhasweta Sen</title>
+<style>
+:root{color-scheme:dark;--bg:#111b16;--panel:#182820;--panel2:#1d3026;--line:#31463a;--ink:#edf1e9;--muted:#b0bfb3;--sage:#b5cfb8;--accent:#8fb99a;--max:1100px;--serif:Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8}
+a{color:var(--sage);text-decoration-thickness:1px;text-underline-offset:4px} a:hover{color:#d5ead6}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+[hidden]{display:none!important}
+.skip{position:fixed;left:16px;top:-100px;z-index:10;background:var(--ink);color:var(--bg);padding:8px 16px}.skip:focus{top:10px}
+.shell{max-width:var(--max);margin:0 auto;padding:0 42px}
+.header{position:sticky;top:0;z-index:5;background:rgba(17,27,22,.98);border-bottom:1px solid var(--line)}
+.navigation{min-height:78px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(11px,2.8vw,38px)}
+.navigation a{font-size:14px;white-space:nowrap;text-decoration:none;line-height:1.4;color:var(--muted);padding:25px 0 22px;border-bottom:2px solid transparent}
+.navigation a:hover,.navigation a[aria-current=location]{color:var(--sage)}
+.navigation a[aria-current=location]{border-color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:64px;align-items:center;padding:70px 0 58px;border-bottom:1px solid var(--line)}
+.greeting{margin:0 0 12px;color:var(--sage);font-size:17px;font-weight:500}
+.hero h1{font-family:var(--serif);font-size:clamp(48px,6.5vw,76px);color:var(--ink);font-weight:400;line-height:1.06;letter-spacing:-2.5px;margin:0 0 23px}
+.affiliation{display:flex;flex-direction:column;color:var(--muted);line-height:1.55;font-size:15px}
+.affiliation strong{font-weight:600;color:var(--sage);font-size:19px;margin-bottom:4px}
+.contacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px;align-items:center}
+.contact{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:5px;padding:7px 11px;color:var(--sage);font-size:12px;text-decoration:none;line-height:1.4}
+.contact:hover{background:var(--panel2);border-color:var(--accent)}
+.portrait{width:100%;aspect-ratio:4/5;border:1px solid var(--line);background:linear-gradient(145deg,#21392b,#182820);border-radius:6px;overflow:hidden;display:grid;place-items:center;position:relative;margin:0}
+.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.portrait figcaption{max-width:135px;padding:10px;text-align:center;font-size:13px;color:var(--muted);line-height:1.5}
+.section{padding:42px 0;border-bottom:1px solid var(--line)}
+.section h2{font-family:var(--serif);font-weight:400;letter-spacing:-.5px;line-height:1.2;margin:0 0 22px;color:var(--ink);font-size:32px}
+.prose{max-width:850px;color:#d6ded5;font-size:16px;line-height:1.85}
+.prose p{margin:0 0 20px}.prose p:last-child{margin-bottom:0}
+.citations{max-width:900px;margin:0;padding-left:25px;color:#d6ded5;font-size:15px;line-height:1.8}
+.citations li{padding-left:7px;margin:0 0 19px}.citations li:last-child{margin-bottom:0}
+.citations li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+.citations strong{font-weight:650;color:var(--ink)}.citations em{color:var(--ink)}
+.subheading{font-family:var(--serif);font-size:23px;font-weight:400;color:var(--sage);line-height:1.3;margin:30px 0 14px} .section h2+.subheading{margin-top:0}
+.software{max-width:900px;margin:0;color:#d6ded5;font-size:15px}
+.career-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(18px,4vw,46px);padding:42px 0;border-bottom:1px solid var(--line)}.career-grid .section{min-width:0;padding:0;border-bottom:0}.career-grid .section h2{margin-bottom:18px}.timeline{margin:0;padding:0;list-style:none;max-width:100%}
+.timeline>li{display:flex;flex-direction:column;gap:5px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+
+.timeline strong{display:block;font-weight:600;font-size:15px;color:var(--ink)}
+.timeline span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.timeline time{display:block;font-size:12px;color:var(--sage);font-variant-numeric:tabular-nums;white-space:normal;text-align:left}
+.footer{padding:25px 42px 34px;color:#9aada0;display:flex;justify-content:space-between;gap:12px;font-size:12px;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.career-grid{padding:36px 0}.career-grid .section h2{margin-bottom:18px}}
+@media(max-width:700px){html{scroll-padding-top:125px}.shell{padding-left:22px;padding-right:22px}.navigation{min-height:62px;flex-wrap:wrap;gap:0 16px;padding-block:5px}.navigation a{font-size:13px;padding:11px 0 9px}.hero{padding:42px 0 35px;grid-template-columns:minmax(0,1fr) 118px;gap:22px;align-items:center}.hero h1{font-size:clamp(38px,8vw,55px);letter-spacing:-1.6px;margin:0 0 16px}.greeting{font-size:14px;margin:0 0 8px}.affiliation{font-size:13px}.affiliation strong{font-size:16px}.contacts{gap:7px;margin-top:20px}.contact{font-size:11px;padding:6px 8px}.portrait figcaption{font-size:11px}.section{padding:31px 0}.section h2{font-size:28px}.prose{font-size:15px;line-height:1.75}.citations{font-size:14px;padding-left:21px}.timeline>li{gap:4px;padding:10px 0}.timeline strong{font-size:14px}.timeline span{font-size:12px}.timeline time{font-size:11px}.career-grid{padding:31px 0;gap:clamp(15px,4vw,30px)}.career-grid .section h2{font-size:clamp(21px,4.5vw,28px)}.subheading{font-size:21px}.footer{flex-direction:column;padding-top:24px;gap:4px}}
+@media(max-width:380px){.timeline>li{gap:4px}.shell{padding-left:16px;padding-right:16px}.navigation{gap:0 11px}.navigation a{font-size:12px}.hero{grid-template-columns:minmax(0,1fr) 94px;gap:12px}.hero h1{font-size:36px}}
+.ta-courses{list-style:none;margin:5px 0 0;padding:0 0 0 12px;border-left:1px solid var(--line);width:100%;display:grid;gap:8px}.ta-courses li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline;min-width:0}.ta-courses .course{font-size:13px;color:var(--muted);margin:0;line-height:1.45}.ta-courses time{font-size:12px;white-space:nowrap}@media(max-width:800px){.ta-courses li{grid-template-columns:minmax(0,1fr)}.ta-courses time{white-space:normal}}@media(max-width:700px){.ta-courses .course{font-size:12px}.ta-courses time{font-size:11px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<nav class="navigation shell" aria-label="Main navigation">
+  <a href="#home" aria-current="location">Home</a>
+  <a href="#about">About Me</a>
+  <a href="#publications">Publications</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="side-project.html">Side Project</a>
+</nav>
+</header>
+<main id="main" class="shell">
+<section id="home" class="hero" aria-labelledby="home-title">
+  <div>
+    <p class="greeting">Hello, I am</p>
+    <h1 id="home-title">Medhasweta Sen</h1>
+    <div class="affiliation"><strong>Ph.D. Candidate</strong><span>School of Data Science</span><span>University of Virginia</span></div>
+    <div class="contacts" aria-label="Contact and profiles">
+      <a class="contact" href="mailto:jwm9fu@virginia.edu">Email</a>
+      <a class="contact" href="https://github.com/Medhasweta">GitHub</a>
+      <a class="contact" href="https://www.linkedin.com/in/medhasweta">LinkedIn</a>
+      <a class="contact" href="https://scholar.google.com/citations?user=cXYUfQcAAAAJ">Google Scholar</a>
+      <a class="contact" id="cv-link" href="websitecv.pdf">CV</a>
+    </div>
+  </div>
+  <figure class="portrait"><img id="portrait" alt="Portrait of Medhasweta Sen" hidden><figcaption id="portrait-placeholder">Photograph to be added</figcaption></figure>
+</section>
+<section id="about" class="section" aria-labelledby="about-title">
+  <h2 id="about-title">About Me</h2>
+<div class="prose">
+<p>I am a third-year Ph.D. candidate at the School of Data Science at the University of Virginia, advised by <a href="https://www.tomhartvigsen.com/">Dr. Tom Hartvigsen</a>. My research focuses on developing deep learning methods for sequential data, with a particular interest in how information from other modalities can inform its analysis and modeling.</p>
+<p>Sequential data captures how real-world systems evolve across a wide range of domains. I explore how deep learning can help us describe and interpret observed behavior, generate and modify temporal patterns, and model how systems might evolve under different events, actions, and interventions. Alongside developing methods applicable across domains, I am interested in designing problem-specific evaluation frameworks that capture aspects of model performance that conventional metrics and benchmarks may overlook.</p>
+<p>Prior to joining UVA, I received my M.S. in Data Science from The George Washington University. While at GW, I worked with Dr. Alokananda Ghosh at the <a href="https://biostatcenter.gwu.edu/">Biostatistics Center</a> on <a href="https://cran.r-project.org/package=multiRec">multiRec</a>, an R package for modeling multiple types of recurrent events. I hold a B.Sc. (Honors) in Statistics from the University of Calcutta.</p>
+</div>
+</section>
+<section id="publications" class="section" aria-labelledby="publications-title">
+  <h2 id="publications-title">Publications</h2>
+  <h3 class="subheading">Published</h3>
+  <ol class="citations">
+<li><strong>Medhasweta Sen</strong>, Zachary Gottesman, Jiaxing Qiu, C. Bayan Bruss, Nam H Nguyen, Thomas Hartvigsen. <em>"<a href="https://proceedings.mlr.press/v306/sen26a.html">BEDTIME: A Unified Benchmark for Automatically Describing Time Series</a>"</em>. ICML 2026 and Women in Machine Learning Workshop @ NeurIPS 2025.</li>
+<li><strong>Medhasweta Sen</strong>, Jiaxing Qiu, Thomas Hartvigsen. <em>"<a href="https://openreview.net/pdf?id=NthkC1GFuy">Evaluating Language Models as Descriptors of Neonatal Heart Rate in Mortality Prediction</a>"</em>. Learning from Time Series for Health Workshop @ NeurIPS 2025.</li>
+<li>Jiaxing Qiu, <strong>Medhasweta Sen</strong>, Brynne Sullivan, Teague R. Henry, Thomas Hartvigsen. <em>"<a href="https://openreview.net/pdf?id=sMNtWDaj37">Neo-InstructTime: Editing Deceleration Events in Neonatal Vital Signs Using Natural Language</a>"</em>. Learning from Time Series for Health Workshop @ NeurIPS 2025.</li>
+<li>Diana Jaber, Tina Vaziri, Jennifer Beckerman, <strong>Medhasweta Sen</strong>, Yuan Rao, Pavani Chalasani, Sharad Goyal. <em>"<a href="https://doi.org/10.1016/j.clbc.2025.03.017">Breast Cancer Clinical Characteristics, Management, and Outcomes in Women Living with HIV/AIDS Globally: A Systematic Review and Meta-Analysis</a>"</em>. Clinical Breast Cancer, Volume 25, Issue 6, 508 - 520.e3 (2025).</li>
+<li>Courtney Sexton, Colleen Buckley, <strong>Medhasweta Sen</strong>, Francys Subiaul, Erin Hecht, Brenda Bradley. <em>"<a href="https://doi.org/10.1079/hai.2024.0005">Making or breaking the case for a plain face: Is human perception of canine facial expressivity influenced by physical appearance?</a>"</em>. Human-Animal Interactions (2024).</li>
+  </ol>
+  <h3 class="subheading">Under Review</h3>
+  <ol class="citations">
+<li><strong>Medhasweta Sen</strong>, Jaeho Kim, C. Bayan Bruss, Nam H Nguyen, David Evans, Thomas Hartvigsen. <em>"Forecasting Time Series Responses to Counterfactual Exogenous Event Descriptions"</em>. Under review.</li>
+<li>Zachary Boggs, Dheepa Sekar, Jason Ojeda, <strong>Medhasweta Sen</strong>, Thomas Hartvigsen. <em>"Phenotyping Resident Ambulatory EHR Use: A Multi-Institutional Analysis of Epic Signal Metrics"</em>. Abstract submitted to the Society of General Internal Medicine (SGIM) Annual Meeting 2027.</li>
+  </ol>
+  <h3 class="subheading">Open Source Software</h3>
+  <p class="software"><a href="https://cran.r-project.org/package=multiRec"><strong>multiRec 0.2.7</strong></a>: Software package in R accompanying the methods manuscript <em>"A Dynamic Risk Model for Multitype Recurrent Events"</em></p>
+</section>
+<div class="career-grid">
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <h2 id="experience-title">Experience</h2>
+  <ul class="timeline">
+    <li><div><strong>Research Assistant</strong><span>UVA School of Data Science</span></div><time>Aug 2024 – Present</time></li>
+    <li><div><strong>Research Assistant</strong><span>UVA Darden School of Business</span></div><time>May 2025 – Sep 2026</time></li>
+    <li><div><strong>Teaching Assistant</strong><span>University of Virginia</span></div><time>Aug 2024 – Sep 2026</time>
+      <ul class="ta-courses" aria-label="Courses taught as a teaching assistant">
+        <li><span class="course">DS 5003: Healthcare Data Science</span><time>May 2025 – Aug 2025</time></li>
+        <li><span class="course">DS 5002: How to Train your LLM</span><time>Jan 2025 – Sep 2026</time></li>
+        <li><span class="course">DS 6400: Machine Learning I: Introduction</span><time>Aug 2024 – Dec 2024</time></li>
+        <li><span class="course">DS 6300: Theory I: Probability &amp; Stochastic Processes</span><time>Aug 2024 – Dec 2024</time></li>
+      </ul>
+    </li>
+    <li><div><strong>Research Assistant</strong><span>GWU Biostatistics Center</span></div><time>May 2023 – Aug 2024</time></li>
+    <li><div><strong>Data Consultant</strong><span>Estelle and Melvin Gelman Library, The George Washington University</span></div><time>Aug 2022 – May 2024</time></li>
+  </ul>
+</section>
+<section id="education" class="section" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <ul class="timeline">
+    <li><div><strong>University of Virginia</strong><span>Ph.D. in Data Science</span></div><time>Aug 2024 – Present</time></li>
+    <li><div><strong>The George Washington University</strong><span>M.S. in Data Science</span></div><time>Aug 2022 – May 2024</time></li>
+    <li><div><strong>University of Calcutta</strong><span>B.Sc. in Statistics (Honors)</span></div><time>Aug 2019 – May 2022</time></li>
+  </ul>
+</section>
+</div>
+</main>
+<footer class="footer shell"><span>© 2026 Medhasweta Sen</span><span>Last updated: <time datetime="2026-12-21">December 21, 2026</time></span></footer>
+<script>
+// A portrait can be added later without changing the layout.
+const portraitPath='portrait.jpg';
+const portrait=document.getElementById('portrait');
+portrait.addEventListener('load',()=>{portrait.hidden=false;document.getElementById('portrait-placeholder').hidden=true});
+if(portraitPath)portrait.src=portraitPath;
+// Native anchor links scroll to visible sections. This only marks the current section.
+const links=[...document.querySelectorAll('.navigation a[href^="#"]')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href')));
+function updateActive(){
+  let active=sections[0];
+  const offset=document.querySelector('.header').getBoundingClientRect().height+32;
+  for(const section of sections){if(section.getBoundingClientRect().top<=offset)active=section}
+  if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)active=sections[sections.length-1];
+  if(active.id==='experience'||active.id==='education'){active=document.getElementById(location.hash==='#education'?'education':'experience')}
+  for(const a of links){if(a.getAttribute('href')==='#'+active.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+}
+window.addEventListener('scroll',updateActive,{passive:true});
+window.addEventListener('resize',updateActive);
+window.addEventListener('hashchange',updateActive);
+updateActive();
+</script>
+</body>
+</html>
