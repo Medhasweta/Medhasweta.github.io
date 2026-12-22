@@ -17,7 +17,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius
 .skip{position:fixed;left:16px;top:-100px;z-index:10;background:var(--ink);color:var(--bg);padding:8px 16px}.skip:focus{top:10px}
 .shell{max-width:var(--max);margin:0 auto;padding:0 42px}
 .header{position:sticky;top:0;z-index:5;background:rgba(17,27,22,.98);border-bottom:1px solid var(--line)}
-.navigation{min-height:78px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(11px,2.8vw,38px)}
+.navigation{min-height:78px;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:0 clamp(11px,2.8vw,38px);max-width:none;width:100%;padding-right:24px;padding-left:24px}
 .navigation a{font-size:14px;white-space:nowrap;text-decoration:none;line-height:1.4;color:var(--muted);padding:25px 0 22px;border-bottom:2px solid transparent}
 .navigation a:hover,.navigation a[aria-current=location]{color:var(--sage)}
 .navigation a[aria-current=location]{border-color:var(--accent)}
@@ -54,7 +54,108 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius
 @media(max-width:700px){html{scroll-padding-top:125px}.shell{padding-left:22px;padding-right:22px}.navigation{min-height:62px;flex-wrap:wrap;gap:0 16px;padding-block:5px}.navigation a{font-size:13px;padding:11px 0 9px}.hero{padding:42px 0 35px;grid-template-columns:minmax(0,1fr) 118px;gap:22px;align-items:center}.hero h1{font-size:clamp(38px,8vw,55px);letter-spacing:-1.6px;margin:0 0 16px}.greeting{font-size:14px;margin:0 0 8px}.affiliation{font-size:13px}.affiliation strong{font-size:16px}.contacts{gap:7px;margin-top:20px}.contact{font-size:11px;padding:6px 8px}.portrait figcaption{font-size:11px}.section{padding:31px 0}.section h2{font-size:28px}.prose{font-size:15px;line-height:1.75}.citations{font-size:14px;padding-left:21px}.timeline>li{gap:4px;padding:10px 0}.timeline strong{font-size:14px}.timeline span{font-size:12px}.timeline time{font-size:11px}.career-grid{padding:31px 0;gap:clamp(15px,4vw,30px)}.career-grid .section h2{font-size:clamp(21px,4.5vw,28px)}.subheading{font-size:21px}.footer{flex-direction:column;padding-top:24px;gap:4px}}
 @media(max-width:380px){.timeline>li{gap:4px}.shell{padding-left:16px;padding-right:16px}.navigation{gap:0 11px}.navigation a{font-size:12px}.hero{grid-template-columns:minmax(0,1fr) 94px;gap:12px}.hero h1{font-size:36px}}
 .ta-courses{list-style:none;margin:5px 0 0;padding:0 0 0 12px;border-left:1px solid var(--line);width:100%;display:grid;gap:8px}.ta-courses li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline;min-width:0}.ta-courses .course{font-size:13px;color:var(--muted);margin:0;line-height:1.45}.ta-courses time{font-size:12px;white-space:nowrap}@media(max-width:800px){.ta-courses li{grid-template-columns:minmax(0,1fr)}.ta-courses time{white-space:normal}}@media(max-width:700px){.ta-courses .course{font-size:12px}.ta-courses time{font-size:11px}}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafbf9;
+  --ink: #171b18;
+  --muted: #515c54;
+  --sage: #28583b;
+  --accent: #38684a;
+  --line: #d2dcd4;
+  --panel: #eff3ee;
+  --panel2: #e3ebe3;
+}
+
+:root[data-theme="light"] .header {
+  background: var(--bg);
+}
+
+:root[data-theme="light"] .prose,
+:root[data-theme="light"] .citations,
+:root[data-theme="light"] .software,
+:root[data-theme="light"] .project p {
+  color: var(--ink);
+}
+
+:root[data-theme="light"] .footer {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] a:hover {
+  color: #16472c;
+}
+
+:root[data-theme="light"] .repo {
+  background: var(--panel);
+}
+
+:root[data-theme="light"] .repo:hover {
+  background: var(--panel2);
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--sage);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 </style>
+<script>
+(function () {
+  const root = document.documentElement;
+
+  try {
+    root.dataset.theme = localStorage.getItem('theme') === 'light'
+      ? 'light' : 'dark';
+  } catch {
+    root.dataset.theme = 'dark';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const button = document.getElementById('theme-toggle');
+
+    function updateButton() {
+      const light = root.dataset.theme === 'light';
+      button.textContent = light ? '☾' : '☀';
+      button.setAttribute(
+        'aria-label',
+        light ? 'Switch to dark mode' : 'Switch to light mode'
+      );
+      button.title = button.getAttribute('aria-label');
+    }
+
+    updateButton();
+
+    button.addEventListener('click', function () {
+      root.dataset.theme =
+        root.dataset.theme === 'light' ? 'dark' : 'light';
+
+      try {
+        localStorage.setItem('theme', root.dataset.theme);
+      } catch {}
+
+      updateButton();
+    });
+  });
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +167,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius
   <a href="#experience">Experience</a>
   <a href="#education">Education</a>
   <a href="side-project.html">Side Project</a>
+<button class="theme-toggle" id="theme-toggle"
+        type="button" aria-label="Switch to light mode">
+  ☀
+</button>
 </nav>
 </header>
 <main id="main" class="shell">
