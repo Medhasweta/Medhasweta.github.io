@@ -94,17 +94,44 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius
 }
 
 .theme-toggle {
+  position: relative;
   display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: transparent;
+  grid-template-columns: 1fr 1fr;
+  flex-shrink: 0;
+  width: 72px;
+  height: 36px;
+  padding: 0;
+  background: var(--panel, var(--bg));
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-toggle span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
   font-size: 20px;
   line-height: 1;
-  cursor: pointer;
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--line);
+  transform: translateX(35px);
+  transition: transform 0.2s ease;
+}
+
+:root[data-theme="light"] .theme-toggle::before {
+  transform: translateX(0);
 }
 
 .theme-toggle:hover {
@@ -132,14 +159,12 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius
     const button = document.getElementById('theme-toggle');
 
     function updateButton() {
-      const light = root.dataset.theme === 'light';
-      button.textContent = light ? '☾' : '☀';
-      button.setAttribute(
-        'aria-label',
-        light ? 'Switch to dark mode' : 'Switch to light mode'
-      );
-      button.title = button.getAttribute('aria-label');
-    }
+  const light = root.dataset.theme === 'light';
+  button.setAttribute('aria-checked', String(light));
+  button.title = light
+    ? 'Switch to dark mode'
+    : 'Switch to light mode';
+}
 
     updateButton();
 
@@ -168,8 +193,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius
   <a href="#education">Education</a>
   <a href="side-project.html">Side Project</a>
 <button class="theme-toggle" id="theme-toggle"
-        type="button" aria-label="Switch to light mode">
-  ☀
+        type="button" role="switch"
+        aria-label="Light mode" aria-checked="false">
+  <span aria-hidden="true">☀︎</span>
+  <span aria-hidden="true">☾</span>
 </button>
 </nav>
 </header>
