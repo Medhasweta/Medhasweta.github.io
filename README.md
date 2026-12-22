@@ -17,4 +17,4 @@ If a Pages source is already configured, use its configured branch and folder in
 - Update the Last updated date (both the display text and the datetime attribute) on the relevant page when editing it.
 - Before publishing, verify that any manuscript listed as under review is still actively under review and that the venue permits public disclosure.
 
-The current CV is the exact supplied websitecv.pdf. It has not been rewritten.
+The current CV is the exact supplied websitecv.pdf. 
